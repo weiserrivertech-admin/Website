@@ -5,13 +5,6 @@
 
 */
 
-/*
-header {
-    align-items: center;
-    justify-content: center;
-}
-*/
-
 
 body {
     /*background-color: #065212;*/
@@ -118,6 +111,27 @@ a {
     display: block;
 }
 
+.cookie-banner {
+    border: solid;
+    border-radius: 25px;
+    background-color: #433f3f;
+    padding: 10px;
+    position: fixed;
+    bottom: 10px;
+
+    transition: 1200ms;
+}
+
+.cookie-btn {
+    border: solid;
+    border-radius: 5px;
+    background-color: #096723;
+    padding: 5px;
+    
+}
+    .cookie-btn:hover {
+        background-color: #5ebe2e;
+    }
 
 .button {
     border:solid 3px;
