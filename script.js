@@ -36,30 +36,29 @@ function loadGoogleAnalytics() {
 
 // Cookie Banner Script:
 const cookieBanner = document.querySelector('.cookie-banner');
-const cookieBtn = document.querySelector('.cookie-btn');
+//const cookieBtn = document.querySelector('.cookie-btn');
+const accept = document.querySelector('.cookie-btn');
+const decline = document.querySelector('.cookie-btn-decline');
+/*
+if (cookieBanner) {
+     
+}
 
 cookieBtn.addEventListener('click', () => {
     cookieBanner.classList.remove('active');
     localStorage.setItem('cookieBannerDisplayed', 'true');
 })
 
-setTimeout(() => {
-    if (!localStorage.getItem('cookieBannerDisplayed')) {
-        cookieBanner.classList.add('active');
-    }
-}, 3000);
-
-// Set Cookie Prefrences:
-const accept = document.querySelector('.Accept');
-const decline = document.querySelector('.Decline');
-
+cookieBtn.addEventListener('click', () => {
+    cookieBanner.classList.remove('active');
+    localStorage.setItem('cookieBannerDisplayed', 'false');
+})
+*/
 const consentStatus = localStorage.getItem('cookieConsent');
 
 if (consentStatus === 'accepted') {
     loadGoogleAnalytics();
-} else if (consentStatus === 'declined') {
-
-} else {
+} else if (consentStatus !== 'declined') {
     setTimeout(() => {
         if (cookieBanner) {
             cookieBanner.classList.add('active');

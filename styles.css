@@ -149,6 +149,17 @@ p {
         background-color: #5ebe2e;
     }
 
+.cookie-btn-decline {
+    border: solid;
+    border-radius: 5px;
+    background-color: #096723;
+    padding: 5px;
+}
+
+    .cookie-btn-decline:hover {
+        background-color: #5ebe2e;
+    }
+
 .button {
     border:solid 3px;
     border-radius: 5px;
