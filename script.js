@@ -4,7 +4,7 @@
 // Cookie Storage Object:
 const cookieStorage = {
     getItem: (key) => {
-        const cookie = document.cookie 
+        const cookie = document.cookie
             .split('; ')
             .map(cookie => cookie.split('='))
             .reduce((acc, [key, value]) => ({ ...acc, [key.trim()]: value }), {});
@@ -12,7 +12,7 @@ const cookieStorage = {
     },
 
     setItem: (key, value) => {
-        document.cookie = `${key}=${value}`;
+        document.cookie = `${key}=${value}; path=/; max-age=31536000; SameSite=Strict`; 
     }
 }
 
@@ -22,15 +22,22 @@ function loadGoogleAnalytics() {
 
     const gID = 'G-H5ECFFDNWK';
 
+    window.dataLayer = window.dataLayer || [];
+    function gtag() {
+        dataLayer.push({
+            'gtmstart': new Date().getTime(),
+            event: 'gtm.js',
+        });
+    }
+    //gtag('js', new Date());
+
     const script = document.createElement('script');
     script.id = 'googleAnalytics';
     script.async = true;
     script.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-WVSWZZMH';
     document.head.appendChild(script);
 
-    window.dataLayer = window.dataLayer || [];
-    function gtag() { dataLayer.push(arguments); }
-    gtag('js', new Date());
+
 
 }
 
@@ -54,7 +61,7 @@ cookieBtn.addEventListener('click', () => {
     localStorage.setItem('cookieBannerDisplayed', 'false');
 })
 */
-const consentStatus = localStorage.getItem('cookieConsent');
+const consentStatus = cookieStorage.getItem('cookieConsent');
 
 if (consentStatus === 'accepted') {
     loadGoogleAnalytics();
@@ -68,7 +75,7 @@ if (consentStatus === 'accepted') {
 
 if (accept) {
     accept.addEventListener('click', () => {
-        localStorage.setItem('cookieConsent', 'accepted');
+        cookieStorage.setItem('cookieConsent', 'accepted');
         cookieBanner.classList.remove('active');
         loadGoogleAnalytics();
     });
@@ -76,7 +83,7 @@ if (accept) {
 
 if (decline) {
     decline.addEventListener('click', () => {
-        localStorage.setItem('cookieConsent', 'declined');
+        cookieStorage.setItem('cookieConsent', 'declined');
         cookieBanner.classList.remove('active');
     });
 }

@@ -1,3 +1,7 @@
+* {
+    text-decoration: none;
+}
+
 body {
     /*background-color: #065212;*/
     background-image: url('WRT-logo-HiRes.png');
@@ -58,6 +62,67 @@ header {
         color: #000;
     }
 
+.cookie-banner {
+    position: fixed;
+    bottom: -100%;
+    left: 0;
+    right: 0;
+    z-index: 9999;
+    background: #4e4f4e;
+    padding: 0 32px;
+    border: solid;
+    border-radius: 15px;
+    transition: 400ms;
+}
+
+    .cookie-banner.active {
+        bottom: 0;
+    }
+
+.cookie-btn {
+    border: solid;
+    border-radius: 5px;
+    background-color: #096723;
+    padding: 5px;
+}
+
+    .cookie-btn:hover {
+        background-color: #5ebe2e;
+    }
+
+.cookie-btn-decline {
+    border: solid;
+    border-radius: 5px;
+    background-color: #096723;
+    padding: 5px;
+}
+
+    .cookie-btn-decline:hover {
+        background-color: #5ebe2e;
+    }
+
+.button2 {
+    padding: 2px;
+    display: inline-block;
+    background-color: #096723;
+    align-items: center;
+    justify-content: center;
+    border: solid;
+    border-radius: 5px;
+    border-color: #000;
+    color: #000;
+}
+
+    .button2:hover {
+        padding: 2px;
+        display: inline-block;
+        align-items: center;
+        justify-content: center;
+        background-color: #71f51f;
+        border: solid;
+        border-radius: 5px;
+        border-color: #000;
+    }
 
 
 .policy-organization {
