@@ -17,7 +17,7 @@ const cookieStorage = {
 }
 
 // Google Analytics Script:
-function loadGoogleAnalytics() {
+/*function loadGoogleAnalytics() {
     if (document.getElementById('googleAnalytics')) return;
 
     const gID = 'G-H5ECFFDNWK';
@@ -38,8 +38,8 @@ function loadGoogleAnalytics() {
     document.head.appendChild(script);
 
 
-
 }
+*/
 
 // Cookie Banner Script:
 const cookieBanner = document.querySelector('.cookie-banner');
@@ -53,19 +53,21 @@ if (cookieBanner) {
 
 cookieBtn.addEventListener('click', () => {
     cookieBanner.classList.remove('active');
-    localStorage.setItem('cookieBannerDisplayed', 'true');
+    cookieStorage.setItem('cookieBannerDisplayed', 'true');
 })
 
 cookieBtn.addEventListener('click', () => {
     cookieBanner.classList.remove('active');
-    localStorage.setItem('cookieBannerDisplayed', 'false');
+    cookieStorage.setItem('cookieBannerDisplayed', 'false');
 })
 */
 const consentStatus = cookieStorage.getItem('cookieConsent');
-
+/*
 if (consentStatus === 'accepted') {
     loadGoogleAnalytics();
-} else if (consentStatus !== 'declined') {
+} else {}
+*/
+if (consentStatus !== 'declined') {
     setTimeout(() => {
         if (cookieBanner) {
             cookieBanner.classList.add('active');
@@ -77,7 +79,7 @@ if (accept) {
     accept.addEventListener('click', () => {
         cookieStorage.setItem('cookieConsent', 'accepted');
         cookieBanner.classList.remove('active');
-        loadGoogleAnalytics();
+        //loadGoogleAnalytics();
     });
 }
 
@@ -86,4 +88,5 @@ if (decline) {
         cookieStorage.setItem('cookieConsent', 'declined');
         cookieBanner.classList.remove('active');
     });
-}
+    }
+
