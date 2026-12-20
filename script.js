@@ -35,11 +35,11 @@ necessaryOnly.addEventListener('click', () => {
 
 const consentStatus = cookieStorage.getItem('cookieBannerDisplayed');
 
-if (cookieStorage === 'all') {
+if (consentStatus === 'all') {
     // Load all cookies
     cookieBanner.classList.remove('active');
 
-} else if (cookieStorage === 'necessaryOnly') {
+} else if (consentStatus === 'necessaryOnly') {
     // Load only necessary cookies
     cookieBanner.classList.remove('active');
 
