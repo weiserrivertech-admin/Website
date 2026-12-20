@@ -22,7 +22,7 @@ const cookieStorage = {
     },
 
     setItem: (key, value) => {
-        document.cookie = `${key}=${value}; path=/; max-age=31536000`; // 1 year
+        document.cookie = `${key}=${value}; path=/; max-age=31536000; SameSite=Strict; Secure`; // 1 year
     }
 
 };
