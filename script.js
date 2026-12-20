@@ -16,44 +16,15 @@ const cookieStorage = {
     }
 }
 
-// Google Analytics Script:
-/*function loadGoogleAnalytics() {
-    if (document.getElementById('googleAnalytics')) return;
-
-    const gID = 'G-H5ECFFDNWK';
-
-    window.dataLayer = window.dataLayer || [];
-    function gtag() {
-        dataLayer.push({
-            'gtmstart': new Date().getTime(),
-            event: 'gtm.js',
-        });
-    }
-    //gtag('js', new Date());
-
-    const script = document.createElement('script');
-    script.id = 'googleAnalytics';
-    script.async = true;
-    script.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-WVSWZZMH';
-    document.head.appendChild(script);
-
-
-}
-*/
-
 // Cookie Banner Script:
 const cookieBanner = document.querySelector('.cookie-banner');
 //const cookieBtn = document.querySelector('.cookie-btn');
 const acceptAll = document.querySelector('.cookie-btn');
 const necessaryOnly = document.querySelector('.cookie-btn-decline');
-const consentStatus = cookieStorage.getItem('cookieConsent');
 
 
-setTimeout(() => {
-    if (cookieBanner) {
-        cookieBanner.classList.add('active');
-    }
-}, 3000);
+
+
 
 acceptAll.addEventListener('click', () => {
     cookieBanner.classList.remove('active');
@@ -65,6 +36,25 @@ necessaryOnly.addEventListener('click', () => {
     cookieStorage.setItem('cookieBannerDisplayed', 'necessaryOnly');
 })
 
+const consentStatus = cookieStorage.getItem('cookieBannerDisplayed');
+
+if (cookieBannerDisplayed === 'all') {
+    // Load all cookies
+    cookieBanner.classList.remove('active');
+
+} else if (cookieBannerDisplayed === 'necessaryOnly') {
+    // Load only necessary cookies
+    cookieBanner.classList.remove('active');
+
+} else {
+
+    setTimeout(() => {
+        if (cookieBanner) {
+            cookieBanner.classList.add('active');
+        }
+    }, 3000);
+
+}
 
 /*
 if (consentStatus === 'accepted') {
@@ -86,7 +76,7 @@ if (consentStatus !== 'declined') {
 if (accept) {
     accept.addEventListener('click', () => {
         cookieStorage.setItem('cookieConsent', 'accepted');
-        cookieBanner.classList.remove('active');
+
             //loadGoogleAnalytics();
     });
 }
