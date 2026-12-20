@@ -76,18 +76,28 @@ if (consentStatus !== 'declined') {
     }, 3000);
 }
 */
-if (accept) {
-    accept.addEventListener('click', () => {
-        cookieStorage.setItem('cookieConsent', 'accepted');
-        cookieBanner.classList.remove('active');
-        //loadGoogleAnalytics();
-    });
-}
 
-if (decline) {
-    decline.addEventListener('click', () => {
-        cookieStorage.setItem('cookieConsent', 'declined');
-        cookieBanner.classList.remove('active');
-    });
+if (consentStatus !== null) {
+
+    if (accept) {
+        accept.addEventListener('click', () => {
+            cookieStorage.setItem('cookieConsent', 'accepted');
+            cookieBanner.classList.remove('active');
+            //loadGoogleAnalytics();
+        });
     }
 
+    if (decline) {
+        decline.addEventListener('click', () => {
+            cookieStorage.setItem('cookieConsent', 'declined');
+            cookieBanner.classList.remove('active');
+        });
+    }
+}
+else {
+    setTimeout(() => {
+        if (cookieBanner) {
+            cookieBanner.classList.add('active');
+        }
+    }, 3000);
+}
