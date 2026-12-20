@@ -23,9 +23,6 @@ const acceptAll = document.querySelector('.cookie-btn');
 const necessaryOnly = document.querySelector('.cookie-btn-decline');
 
 
-
-
-
 acceptAll.addEventListener('click', () => {
     cookieBanner.classList.remove('active');
     cookieStorage.setItem('cookieBannerDisplayed', 'all');
@@ -38,11 +35,11 @@ necessaryOnly.addEventListener('click', () => {
 
 const consentStatus = cookieStorage.getItem('cookieBannerDisplayed');
 
-if (cookieBannerDisplayed === 'all') {
+if (cookieStorage === 'all') {
     // Load all cookies
     cookieBanner.classList.remove('active');
 
-} else if (cookieBannerDisplayed === 'necessaryOnly') {
+} else if (cookieStorage === 'necessaryOnly') {
     // Load only necessary cookies
     cookieBanner.classList.remove('active');
 
