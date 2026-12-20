@@ -2,40 +2,6 @@
 <html lang="en">
 
 <head>
-    <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag() { dataLayer.push(arguments); }
-
-        const savedConsent = document.cookie
-            .split( ';')
-            .find((row) => row.startsWith('cookieConsent'))
-            ?.split('=')[1];
-
-        gtag('consent', 'default', {
-            'ad_storage': 'denied',
-            'ad_user_data': 'denied',
-            'ad_personalization': 'denied',
-            'analytics_storage': 'denied',
-            'wait_for_update': 500,
-        });
-
-        if (savedConsent === 'accepted') {
-            gtag('consent', 'update', {
-                'ad_storage': 'granted',
-                'ad_user_data': 'granted',
-                'ad_personalization': 'granted',
-                'analytics_storage': 'granted',
-            });
-        }
-
-    </script>
-
-    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W95S5TZG"></script>
-    <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag() { dataLayer.push(arguments); }
-        gtag('js', new Date());
-    </script>
 
     <title>Weiser River Tech Privacy Policy</title>
     <meta charset="utf-8" />
