@@ -9,8 +9,8 @@ const acceptAll = document.querySelector('#cookie-all');
 const necessaryOnly = document.querySelector('#cookie-necessary');
 
 // Function to set a cookie
-window.datalayer = window.datalayer || [];
-function gtag() { window.datalayer.push(arguments); }
+window.dataLayer = window.dataLayer || [];
+function gtag() { window.dataLayer.push(arguments); }
 
 const cookieStorage = {
     getItem: (key) => {
@@ -44,7 +44,7 @@ if (acceptAll) {
 
         gtag('consent', 'update', {
             'ad_storage': 'granted',
-            'ad_user_id': 'granted',
+            'ad_user_data': 'granted',
             'ad_personalization': 'granted',
             'analytics_storage': 'granted'
         });
@@ -60,7 +60,7 @@ if (necessaryOnly) {
 
         gtag('consent', 'update', {
             'ad_storage': 'denied',
-            'ad_user_id': 'denied',
+            'ad_user_data': 'denied',
             'ad_personalization': 'denied',
             'analytics_storage': 'denied',
         });
