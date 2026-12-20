@@ -25,22 +25,36 @@ const necessaryOnly = document.querySelector('.cookie-btn-decline');
 
 acceptAll.addEventListener('click', () => {
     cookieBanner.classList.remove('active');
-    cookieStorage.setItem('cookieBannerDisplayed', 'all');
+    cookieStorage.setItem('cookieBannerDisplayedAll', 'all');
 })
 
 necessaryOnly.addEventListener('click', () => {
     cookieBanner.classList.remove('active');
-    cookieStorage.setItem('cookieBannerDisplayed', 'necessaryOnly');
+    cookieStorage.setItem('cookieBannerDisplayedNecessary', 'necessaryOnly');
 })
 
 const consentStatus = cookieStorage.getItem('cookieBannerDisplayed');
 
 if (consentStatus === 'all') {
     // Load all cookies
+    gtag('consent', 'update', {
+        'ad_storage': 'granted',
+        'ad_user_data': 'granted',
+        'ad_personalization': 'granted',
+        'analytics_storage': 'granted'
+    });
+
     cookieBanner.classList.remove('active');
 
 } else if (consentStatus === 'necessaryOnly') {
     // Load only necessary cookies
+    gtag('consent', 'update', {
+        'ad_storage': 'denied',
+        'ad_user_data': 'denied',
+        'ad_personalization': 'denied',
+        'analytics_storage': 'denied'
+    });
+
     cookieBanner.classList.remove('active');
 
 } else {
