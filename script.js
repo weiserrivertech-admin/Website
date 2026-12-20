@@ -48,22 +48,21 @@ const acceptAll = document.querySelector('.cookie-btn');
 const necessaryOnly = document.querySelector('.cookie-btn-decline');
 const consentStatus = cookieStorage.getItem('cookieConsent');
 
-if (cookieBanner) {
-    setTimeout(() => {
-        if (cookieBanner) {
-            cookieBanner.classList.add('active');
-        }
-    }, 3000);
-}
+
+setTimeout(() => {
+    if (cookieBanner) {
+        cookieBanner.classList.add('active');
+    }
+}, 3000);
 
 acceptAll.addEventListener('click', () => {
     cookieBanner.classList.remove('active');
-    cookieStorage.setItem('cookieBannerDisplayed', 'true');
+    cookieStorage.setItem('cookieBannerDisplayed', 'all');
 })
 
 necessaryOnly.addEventListener('click', () => {
     cookieBanner.classList.remove('active');
-    cookieStorage.setItem('cookieBannerDisplayed', 'false');
+    cookieStorage.setItem('cookieBannerDisplayed', 'necessaryOnly');
 })
 
 
