@@ -44,7 +44,7 @@ if (consentStatus === 'all') {
     cookieBanner.classList.remove('active');
 
 } else {
-
+    // Display cookie banner
     setTimeout(() => {
         if (cookieBanner) {
             cookieBanner.classList.add('active');
