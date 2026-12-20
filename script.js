@@ -67,6 +67,7 @@ if (consentStatus === 'accepted') {
     loadGoogleAnalytics();
 } else {}
 */
+/*
 if (consentStatus !== 'declined') {
     setTimeout(() => {
         if (cookieBanner) {
@@ -74,7 +75,7 @@ if (consentStatus !== 'declined') {
         }
     }, 3000);
 }
-
+*/
 if (accept) {
     accept.addEventListener('click', () => {
         cookieStorage.setItem('cookieConsent', 'accepted');
