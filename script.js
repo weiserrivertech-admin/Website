@@ -48,6 +48,7 @@ function contentCreation() {
 
 // Show Banner
 if (!cookieStorage.getItem('cookieConsent')) {
+    contentCreation();
     setTimeout(() => {
         if (cookieBanner) {
             cookieBanner.classList.add('active');
