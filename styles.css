@@ -184,15 +184,15 @@ p {
     border:solid;
     border-radius: 5px;
 }
-.button2:hover {
-    padding: 2px;
-    display: inline-block;
-    align-items: center;
-    justify-content: center;
-    background-color: #71f51f;
-    border: solid;
-    border-radius: 5px;
-}
+    .button2:hover {
+        padding: 2px;
+        display: inline-block;
+        align-items: center;
+        justify-content: center;
+        background-color: #71f51f;
+        border: solid;
+        border-radius: 5px;
+    }
 
 img {
     border: solid;
@@ -275,6 +275,27 @@ main {
     border-radius: 25px !important;
     border-color: #5ebe2e !important;
 }
+    .insta-reels::before {
+        content: "Accept cookies to see content" !important;
+        position: absolute !important;
+        display: flex !important;
+        width: 300px !important;
+        align-items: center !important;
+        justify-content: center !important;
+        text-align: center !important;
+        padding: 24px !important;
+        background-color: #4e4f4e !important;
+        color: #ffffff !important;
+        font-size: 15px !important;
+        line-height: 1.4 !important;
+        border: solid #5ebe2e !important;
+        border-radius: 20px !important;
+        box-sizing: border-box;
+    }
+
+    .insta-reels.load::before {
+        display: none !important;
+    }
 
 .socials-div {
     border: solid;
