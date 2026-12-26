@@ -27,6 +27,25 @@ const cookieStorage = {
 
 };
 
+// Function to set up content creation cookie application
+function contentCreation() {
+    document.querySelectorAll('iframe[data-src]').forEach((iframe) => {
+        iframe.src = iframe.getAttribute('data-src');
+        iframe.removeAttribute('data-src');
+    });
+
+    if (document.querySelector('.instagram-media') && !document.getElementById('instagram-embed-script')) {
+        const script = document.createElement('script');
+        script.id = 'instagram-embed-script';
+        script.async = true;
+        script.src = 'https://instagram.com';
+        document.body.appendChild(script);
+
+    }
+
+}
+
+
 // Show Banner
 if (!cookieStorage.getItem('cookieConsent')) {
     setTimeout(() => {
@@ -50,6 +69,7 @@ if (acceptAll) {
         });
     });
 
+    contentCreation();
 }
 
 // Necessary Only
