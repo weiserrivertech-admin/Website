@@ -48,7 +48,6 @@ function contentCreation() {
 
 // Show Banner
 if (!cookieStorage.getItem('cookieConsent')) {
-    contentCreation();
     setTimeout(() => {
         if (cookieBanner) {
             cookieBanner.classList.add('active');
@@ -59,6 +58,7 @@ if (!cookieStorage.getItem('cookieConsent')) {
 // Accept All
 if (acceptAll) {
     acceptAll.addEventListener('click', () => {
+        contentCreation();
         cookieStorage.setItem('cookieConsent', 'all');
         if (cookieBanner) cookieBanner.classList.remove('active');
 
@@ -70,7 +70,6 @@ if (acceptAll) {
         });
     });
 
-    contentCreation();
 }
 
 // Necessary Only
