@@ -263,24 +263,7 @@ main {
     border-color: #5ebe2e;
 }
 
-    .video-player::before {
-        content: "Accept cookies to see content";
-        position: absolute;
-        display: flex;
-        width: 300px;
-        height: 400px;
-        align-items: center;
-        justify-content: center;
-        text-align: center;
-        padding: 24px;
-        background-color: #2b2929;
-        color: #ffffff;
-        font-size: 15px;
-        line-height: 1.4;
-        border: solid #5ebe2e;
-        border-radius: 20px;
-        box-sizing: border-box;
-    }
+
 
 .insta-reels {
     display: inline-block !important;
