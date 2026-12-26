@@ -38,7 +38,7 @@ function contentCreation() {
         const script = document.createElement('script');
         script.id = 'instagram-embed-script';
         script.async = true;
-        script.src = 'https://instagram.com';
+        script.src = 'https://www.instagram.com/embed.js';
         document.body.appendChild(script);
 
     }
