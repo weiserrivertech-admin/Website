@@ -45,6 +45,21 @@ function contentCreation() {
 
 }
 
+// Function to keep content cookies running if the user has already accepted them
+function ContinueContent() {
+    cookieStorage.getItem('cookieConsent').forEach((value) => {
+        if (value === 'all') {
+            contentCreation();
+        }
+        else if (value === 'necessary') {
+            setTimeout(() => {
+                if (cookieBanner) {
+                    cookieBanner.classList.add('active');
+                }
+            }, 3000);
+        }
+    });
+}
 
 // Show Banner
 if (!cookieStorage.getItem('cookieConsent')) {
@@ -60,6 +75,7 @@ if (acceptAll) {
     acceptAll.addEventListener('click', () => {
         contentCreation();
         cookieStorage.setItem('cookieConsent', 'all');
+        sessionStorage.setItem('cookieConsent', 'all');
         if (cookieBanner) cookieBanner.classList.remove('active');
 
         gtag('consent', 'update', {
@@ -76,6 +92,7 @@ if (acceptAll) {
 if (necessaryOnly) {
     necessaryOnly.addEventListener('click', () => {
         cookieStorage.setItem('cookieConsent', 'necessary');
+        sessionStorage.setItem('cookieConsent', 'necessary');
         if (cookieBanner) cookieBanner.classList.remove('active');
 
         gtag('consent', 'update', {
@@ -86,3 +103,5 @@ if (necessaryOnly) {
         });
     });
 }
+
+contentCreation();
