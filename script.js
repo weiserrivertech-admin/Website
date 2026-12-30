@@ -47,7 +47,10 @@ function contentCreation() {
 
 // Function to keep content cookies running if the user has already accepted them
 function ContinueContent() {
-    cookieStorage.getItem('cookieConsent').forEach((value) => {
+    const consent = cookieStorage.getItem('cookieConsent');
+
+    if (consent) {
+
         if (value === 'all') {
             contentCreation();
         }
@@ -58,7 +61,7 @@ function ContinueContent() {
                 }
             }, 3000);
         }
-    });
+    }
 }
 
 // Show Banner
