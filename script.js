@@ -51,10 +51,10 @@ function ContinueContent() {
 
     if (consent) {
 
-        if (value === 'all') {
+        if (consent === 'all') {
             contentCreation();
         }
-        else if (value === 'necessary') {
+        else if (consent === 'necessary') {
             setTimeout(() => {
                 if (cookieBanner) {
                     cookieBanner.classList.add('active');
