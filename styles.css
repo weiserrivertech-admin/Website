@@ -209,8 +209,29 @@ main {
     padding: 10px;
 }
 
+.bio-div {
+    text-align: left;
+}
+
+.updates-div {
+    border: solid;
+    border-radius: 20px;
+    background-color: #4e4f4e;
+}
+
 .title {
     font-size: 25px;
+}
+
+.title-special {
+    border: solid;
+    border-radius: 12px;
+    border-color: #000;
+    background-color: #5ebe2e;
+    justify-content: center;
+    align-items: center;
+    display: inline-block;
+    padding-inline: 10px;
 }
 
 .xbox-div {
